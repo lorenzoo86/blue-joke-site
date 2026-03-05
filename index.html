@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blue Cross Blue Shield — A Very Serious Message</title>
+  <style>
+    :root {
+      --bcbs-blue: #00a3e0;
+      --bcbs-blue-dark: #0078a6;
+      --ink: #1b1b1b;
+      --muted: #5b6670;
+      --bg: #f4f8fb;
+      --card: #ffffff;
+      --border: #dbe7ef;
+      --shadow: 0 12px 28px rgba(0, 84, 120, 0.10);
+      --radius: 22px;
+      --max: 760px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background:
+        linear-gradient(180deg, #ffffff 0%, #f6fbfe 25%, #f4f8fb 100%);
+      line-height: 1.5;
+    }
+
+    .topbar {
+      background: white;
+      border-bottom: 1px solid #e8eef3;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(8px);
+    }
+
+    .topbar-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+      gap: 12px;
+    }
+
+    .logo-wrap img {
+      height: 34px;
+      width: auto;
+      display: block;
+    }
+
+    .brand-text {
+      font-weight: 700;
+      color: var(--bcbs-blue-dark);
+      font-size: 0.88rem;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .menu-pill {
+      border: 1px solid var(--border);
+      color: var(--bcbs-blue-dark);
+      background: #f8fcff;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .hero {
+      padding: 26px 16px 18px;
+    }
+
+    .hero-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      background: linear-gradient(135deg, #ebf9ff 0%, #ffffff 58%, #f7fbfd 100%);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: 22px 18px 18px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-inner::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      top: -40px;
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle, rgba(0,163,224,0.18), rgba(0,163,224,0));
+      pointer-events: none;
+    }
+
+    .hero-logo {
+      width: min(100%, 330px);
+      display: block;
+      margin: 0 0 16px;
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--bcbs-blue-dark);
+      font-size: 0.76rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: clamp(1.95rem, 6vw, 3rem);
+      line-height: 1;
+      margin: 0 0 12px;
+      letter-spacing: -0.04em;
+    }
+
+    .lead {
+      font-size: 1.04rem;
+      color: #32414a;
+      margin: 0 0 18px;
+      max-width: 34ch;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 16px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+
+    .btn-primary {
+      background: var(--bcbs-blue);
+      color: white;
+      box-shadow: 0 8px 20px rgba(0,163,224,0.22);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: var(--bcbs-blue-dark);
+      border: 1px solid var(--border);
+    }
+
+    main {
+      padding: 10px 16px 38px;
+    }
+
+    .stack {
+      max-width: var(--max);
+      margin: 0 auto;
+      display: grid;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .card-media {
+      width: 100%;
+      display: block;
+      background: #eef5fa;
+      object-fit: cover;
+    }
+
+    .card-body {
+      padding: 18px 16px 20px;
+    }
+
+    .section-kicker {
+      color: var(--bcbs-blue-dark);
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: 1.45rem;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+    }
+
+    p {
+      margin: 0;
+      color: #35414a;
+      font-size: 1rem;
+    }
+
+    .grid-two {
+      display: grid;
+      gap: 18px;
+    }
+
+    .footer {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 6px 16px 34px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      text-align: center;
+    }
+
+    .footer strong {
+      color: var(--ink);
+    }
+
+    @media (min-width: 720px) {
+      .topbar-inner,
+      .hero,
+      main,
+      .footer { padding-left: 24px; padding-right: 24px; }
+      .grid-two { grid-template-columns: 1fr 1fr; }
+      .card-body { padding: 20px 20px 22px; }
+      .hero-inner { padding: 28px 24px 24px; }
+      .logo-wrap img { height: 40px; }
+      .brand-text { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="logo-wrap">
+        <img src="logo.png" alt="Blue Cross Blue Shield logo" />
+        <div class="brand-text">Blue Cross Blue Shield of Massachusetts</div>
+      </div>
+      <div class="menu-pill">Menu</div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <img class="hero-logo" src="logo.png" alt="Blue Cross Blue Shield logo" />
+      <div class="eyebrow">A very serious member update</div>
+      <h1>Cutting-edge care.<br />Emotionally questionable delivery.</h1>
+      <p class="lead">
+        We take our business very seriously, and we employ cutting-edge research to offer the best service possible.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#research">Explore research</a>
+        <a class="btn btn-secondary" href="#message">Read important message</a>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <div class="stack">
+      <section id="research" class="grid-two">
+        <article class="card">
+          <img class="card-media" src="bacon.jpg" alt="Funny CRISPR bacon drawing" />
+          <div class="card-body">
+            <div class="section-kicker">Advanced innovation</div>
+            <h2>Genomic excellence, apparently.</h2>
+            <p>
+              Our ongoing commitment to elite scientific thinking has led us to bold conceptual territories that definitely include CRISPR, bacon, and decisions made with full confidence.
+            </p>
+          </div>
+        </article>
+
+        <article class="card">
+          <img class="card-media" src="tcell.jpg" alt="Funny T cell teapot drawing" />
+          <div class="card-body">
+            <div class="section-kicker">Clinical insight</div>
+            <h2>Tea-cellular precision.</h2>
+            <p>
+              Because nothing says rigorous biomedical progress like an immune-system pun delivered with calm ceramic authority.
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <section class="card">
+        <img class="card-media" src="cow.jpg" alt="Cow picture with handwritten joke" />
+        <div class="card-body">
+          <div class="section-kicker">Member education</div>
+          <h2>This is probably not what you thought it would be when you first saw that logo.</h2>
+          <p>
+            But I am pretty sure this cow's message will be imprinted on your mind in a very similar way.
+          </p>
+        </div>
+      </section>
+
+      <section id="message" class="card">
+        <img class="card-media" src="couple.jpg" alt="Photo of two people together indoors" />
+        <div class="card-body">
+          <div class="section-kicker">Personal statement</div>
+          <h2>I still can't believe I let you watch that video right in front of me.</h2>
+          <p>
+            I feel like I scarred your mind with those images, and I am genuinely sorry about that. Hopefully this little distraction helps you associate Blue Cross Blue Shield with something else for a while. I love you so much that I am willing to make a fool of myself any day, in any way, just to make you smile.
+          </p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="footer">
+    Styled as a playful visual homage to the Massachusetts Blue Cross Blue Shield homepage layout and color palette, not an official insurance page. The real site uses a blue-and-white palette, Blue Cross Blue Shield branding, and member-focused homepage sections.
+  </div>
+</body>
+</html>
